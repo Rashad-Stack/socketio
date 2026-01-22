@@ -1,6 +1,6 @@
-# Socket.IO Tester
+# Socket.IO Chat Client
 
-Simple Node.js Socket.IO client for testing real-time messaging.
+Terminal-based Socket.IO chat client with login authentication and real-time messaging.
 
 ## Setup
 
@@ -9,16 +9,17 @@ Simple Node.js Socket.IO client for testing real-time messaging.
 bun install
 ```
 
-2. Edit configuration in `server.js`:
+2. Edit server URLs in `server.js` if needed:
 ```javascript
 const CONFIG = {
-  token: 'your-jwt-token',
-  url: 'http://localhost:3000/api/v1/message',
-  chatId: 'your-chat-id'
+  loginUrl: "http://localhost:3000/api/v1/auth/login",
+  otpUrl: "http://localhost:3000/api/v1/auth/verify-otp",
+  socketUrl: "http://localhost:3000/api/v1/message",
+  tokenFile: path.join(__dirname, ".token"),
 };
 ```
 
-3. Run the tester:
+3. Run the client:
 ```bash
 node server.js
 # or
@@ -27,17 +28,18 @@ bun start
 
 ## Usage
 
-- Edit the CONFIG object in `server.js` to match your Socket.IO server
-- Run with `node server.js`
-- Type messages in terminal to send
-- Receive messages in real-time
-- Press Ctrl+C to exit
+1. **First run**: Enter email and password, then verify OTP to get JWT token
+2. **Subsequent runs**: Token is saved, login is automatic
+3. **Enter chat ID**: Specify which chat room to join
+4. **Chat**: Type messages and see real-time responses
+5. **Exit**: Press Ctrl+C to leave chat
 
 ## Features
 
-- JWT token authentication
-- Chat room joining with `joinChat` event
-- Message sending with `createMessage` event
-- Real-time message receiving via `newMessage` event
-- Error handling for connection issues
-- Clean terminal interface
+- **Login flow**: Authenticate with email/password
+- **Token storage**: Automatic token persistence in `.token` file
+- **Chat room joining**: Enter any chat ID to join
+- **Real-time messaging**: Send and receive messages instantly
+- **User notifications**: See when users join/leave
+- **Error handling**: Token expiration and connection issues
+- **Clean terminal interface**: Formatted chat display

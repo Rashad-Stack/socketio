@@ -4,9 +4,9 @@ const { io } = require("socket.io-client");
 // Configuration - Edit these values
 const CONFIG = {
   token:
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjOTY1N2MwYS1hY2U4LTQyMTItOThjZC04MWZlNzM5NGMwZjkiLCJlbWFpbCI6bnVsbCwicGhvbmUiOiIrMTg3Nzc4MDQyMzYiLCJpYXQiOjE3NjY4MzU0NDcsImV4cCI6MTc2NjkyMTg0N30.EH_58r9uaiVQfYMeWxHeM18w2T0iXQGjrbKbfhrDNxw",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3MDYwMGZhOC1iY2UwLTRkNWMtYjg1My1lZWRkZTVkZTY2YjkiLCJlbWFpbCI6bnVsbCwicGhvbmUiOiIrMTg3Nzc4MDQyMzYiLCJpYXQiOjE3NjkxMTg1OTYsImV4cCI6MTc2OTIwNDk5Nn0.yTSzKE83m9IIZlRnZrNspMI0JiD8krD0TeMAX_8wkRY",
   url: "http://localhost:3000/api/v1/message",
-  chatId: "ba9c17d9-8044-4176-9083-13ecc2b8347f",
+  chatId: "c1ed9635-efea-456f-955a-f4f1c2ccffb3",
 };
 
 const rl = readline.createInterface({
@@ -22,23 +22,20 @@ console.log(
 console.log(`   URL: ${CONFIG.url}`);
 console.log(`   Chat ID: ${CONFIG.chatId}\n`);
 
+// Connect with chatId in query params to join on connection
 const socket = io(CONFIG.url, {
   auth: { token: CONFIG.token },
+  query: { chatId: CONFIG.chatId },
 });
 
 socket.on("connect", () => {
   console.log("✅ Connected to server!");
+  console.log("\n💬 Chat is live! Type messages:\n");
+  startChat();
+});
 
-  socket.emit("joinChat", { chatId: CONFIG.chatId }, (response) => {
-    if (response?.success) {
-      console.log(`📍 Joined chat: ${CONFIG.chatId}`);
-      console.log("\n💬 Chat is live! Type messages:\n");
-      startChat();
-    } else {
-      console.error("❌ Failed to join chat:", response?.error);
-      process.exit(1);
-    }
-  });
+socket.on("joinedChat", (data) => {
+  console.log(`📍 Joined chat: ${data.chatId}`);
 });
 
 socket.on("newMessage", (message) => {
